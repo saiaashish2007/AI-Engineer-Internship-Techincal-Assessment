@@ -5,7 +5,7 @@ This project completes **both**:
 - **Tech Assessment #1 (Frontend)**
 - **Tech Assessment #2 (Backend)**
 
-It is built as **one full-stack weather app** with a React frontend and Node.js/Express backend.
+It is built as **one full-stack Next.js app** (frontend + backend in one project and one URL).
 
 ## Built By
 
@@ -21,9 +21,9 @@ LinkedIn: [Product Manager Accelerator](https://www.linkedin.com/school/product-
 
 ## Tech Stack
 
-- Frontend: **React + Vite** (JavaScript)
-- Backend: **Node.js + Express**
-- Database: **SQLite** (`better-sqlite3`)
+- Frontend: **Next.js (React)** (JavaScript)
+- Backend: **Next.js API Routes** (Node runtime)
+- Database: **PostgreSQL (production)** via `DATABASE_URL` with **SQLite fallback (local dev)**
 - APIs:
   - Open-Meteo (current weather, 5-day forecast, historical range weather)
   - OpenStreetMap Nominatim (geocoding + reverse geocoding)
@@ -52,7 +52,7 @@ LinkedIn: [Product Manager Accelerator](https://www.linkedin.com/school/product-
 ## Tech Assessment #2 (Backend)
 
 - RESTful APIs for weather + persistence
-- SQLite persistence with full **CRUD**
+- PostgreSQL-ready persistence with full **CRUD** (auto-falls back to SQLite locally)
 
 ### CRUD Behavior
 
@@ -88,24 +88,21 @@ LinkedIn: [Product Manager Accelerator](https://www.linkedin.com/school/product-
 
 ```text
 AI Engineering Internship Techincal Assessment/
-  backend/
-    src/
-      server.js
-      db.js
-      services/
-        geocode.js
-        weather.js
-        extras.js
-      utils/
-        validate.js
-    package.json
   frontend/
-    src/
-      App.jsx
-      main.jsx
-      styles.css
-    index.html
-    vite.config.js
+    app/
+      api/
+        health/route.js
+        weather/search/route.js
+        requests/route.js
+        requests/[id]/route.js
+        exports/[format]/route.js
+      globals.css
+      layout.js
+      page.js
+    lib/server/
+      storage.js
+      services/
+      utils/
     package.json
 ```
 
@@ -113,19 +110,7 @@ AI Engineering Internship Techincal Assessment/
 
 ## Run Locally
 
-## 1) Start backend
-
-```bash
-cd "AI Engineering Internship Techincal Assessment/backend"
-npm install
-npm run dev
-```
-
-Backend runs on `http://localhost:4000`.
-
-## 2) Start frontend
-
-In a second terminal:
+## Start the single app
 
 ```bash
 cd "AI Engineering Internship Techincal Assessment/frontend"
@@ -133,11 +118,23 @@ npm install
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173`.
+App runs on `http://localhost:3000` and all API routes are under `http://localhost:3000/api/...`.
+
+### Optional: Postgres setup (recommended for Vercel)
+
+Set `DATABASE_URL` in your environment (or Vercel Project Settings -> Environment Variables).
+
+Example local `.env.local`:
+
+```bash
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME?sslmode=require
+```
+
+If `DATABASE_URL` is not set, the app uses local SQLite automatically.
 
 ---
 
-## API Endpoints (Backend)
+## API Endpoints (Same Next.js app)
 
 - `GET /api/health`
 - `POST /api/weather/search`
@@ -167,3 +164,4 @@ Frontend runs on `http://localhost:5173`.
 
 - No Python/Java frontend framework was used.
 - Real weather data is fetched from external APIs (not static).
+- Single URL architecture: frontend and backend are served from the same Next.js app.

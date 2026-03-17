@@ -1,6 +1,8 @@
+"use client";
+
 import { useEffect, useMemo, useState } from "react";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000/api";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "/api";
 
 const weatherIcon = (code) => {
   if (code === 0) return "☀️";
@@ -25,7 +27,7 @@ async function apiFetch(path, options = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-export default function App() {
+export default function Home() {
   const [locationInput, setLocationInput] = useState("New York City");
   const [weather, setWeather] = useState(null);
   const [error, setError] = useState("");
@@ -55,7 +57,6 @@ export default function App() {
       endDate: end.toISOString().slice(0, 10)
     }));
     loadRecords();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function loadRecords() {
@@ -176,14 +177,15 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="hero">
-        <h1>AI Engineer Intern Technical Assessment - Weather App</h1>
+        <h1>AI Engineer Intern Technical Assessment - Weather App (Next.js)</h1>
         <p>
-          Built by <strong>Sai Bharadwaj</strong> - Full-stack implementation of Tech Assessment #1 and #2.
+          Built by <strong>Sai Bharadwaj</strong> - Full-stack implementation of Tech Assessment #1 and
+          #2.
         </p>
         <p className="pm-note">
           PM Accelerator (Product Manager Accelerator) is a career accelerator helping aspiring and
-          experienced professionals break into product roles through hands-on projects, coaching,
-          and community support.
+          experienced professionals break into product roles through hands-on projects, coaching, and
+          community support.
         </p>
       </header>
 
@@ -251,9 +253,7 @@ export default function App() {
                   </a>
                 </li>
               </ul>
-              {weather.extras.wikiSummary && (
-                <p className="wiki">{weather.extras.wikiSummary}</p>
-              )}
+              {weather.extras.wikiSummary && <p className="wiki">{weather.extras.wikiSummary}</p>}
             </article>
           </div>
         )}
@@ -290,13 +290,13 @@ export default function App() {
 
         <div className="export-row">
           <span>Export records:</span>
-          <button className="secondary" onClick={() => openExport("json")}>
+          <button type="button" className="secondary" onClick={() => openExport("json")}>
             JSON
           </button>
-          <button className="secondary" onClick={() => openExport("csv")}>
+          <button type="button" className="secondary" onClick={() => openExport("csv")}>
             CSV
           </button>
-          <button className="secondary" onClick={() => openExport("md")}>
+          <button type="button" className="secondary" onClick={() => openExport("md")}>
             Markdown
           </button>
         </div>
@@ -352,17 +352,19 @@ export default function App() {
                   <td className="actions">
                     {editingId === r.id ? (
                       <>
-                        <button onClick={() => saveUpdate(r.id)}>Save</button>
-                        <button className="secondary" onClick={() => setEditingId(null)}>
+                        <button type="button" onClick={() => saveUpdate(r.id)}>
+                          Save
+                        </button>
+                        <button type="button" className="secondary" onClick={() => setEditingId(null)}>
                           Cancel
                         </button>
                       </>
                     ) : (
                       <>
-                        <button className="secondary" onClick={() => startEdit(r)}>
+                        <button type="button" className="secondary" onClick={() => startEdit(r)}>
                           Update
                         </button>
-                        <button className="danger" onClick={() => handleDelete(r.id)}>
+                        <button type="button" className="danger" onClick={() => handleDelete(r.id)}>
                           Delete
                         </button>
                       </>
