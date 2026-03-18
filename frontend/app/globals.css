@@ -9,8 +9,8 @@
 
 body {
   margin: 0;
-  background: #0e0f13;
-  color: #f1f1f1;
+  background: radial-gradient(circle at top, #151d2d 0%, #0d1017 42%, #090b11 100%);
+  color: #edf2ff;
 }
 
 a {
@@ -20,44 +20,44 @@ a {
 .app-shell {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1.2rem;
 }
 
 .hero,
 .panel,
 .card {
-  border: 1px solid #2a2d36;
-  background: #151821;
-  border-radius: 12px;
+  border: 1px solid #2b3345;
+  background: #121826;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
 .hero {
-  padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.1rem;
 }
 
 .hero h1 {
-  margin: 0 0 0.4rem;
-  font-size: 1.3rem;
+  margin: 0;
+  font-size: 1.55rem;
+  letter-spacing: 0.01em;
 }
 
-.hero p {
-  margin: 0.3rem 0;
-  color: #cbd2df;
-}
-
-.pm-note {
-  font-size: 0.92rem;
+.hero-meta {
+  margin: 0.45rem 0 0;
+  color: #c5d0e8;
+  font-size: 0.95rem;
 }
 
 .panel {
-  padding: 1rem;
-  margin-bottom: 1rem;
+  padding: 1.05rem;
+  margin-bottom: 1.1rem;
 }
 
 .panel h2 {
   margin-top: 0;
-  font-size: 1.1rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.15rem;
 }
 
 .search-row,
@@ -72,10 +72,11 @@ a {
 input,
 button {
   border-radius: 8px;
-  border: 1px solid #2f3442;
+  border: 1px solid #33405a;
   background: #0f1218;
   color: #fff;
-  padding: 0.6rem 0.75rem;
+  padding: 0.62rem 0.78rem;
+  transition: 0.16s ease;
 }
 
 input {
@@ -85,15 +86,21 @@ input {
 
 button {
   cursor: pointer;
-  background: #2256d6;
+  background: linear-gradient(180deg, #3a6dff, #2757da);
+  font-weight: 600;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: #6586ea;
 }
 
 button.secondary {
-  background: #2b3040;
+  background: #252d3f;
 }
 
 button.danger {
-  background: #b43242;
+  background: #a63444;
 }
 
 .error {
@@ -107,12 +114,12 @@ button.danger {
 
 .weather-grid {
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
 .card {
-  padding: 0.85rem;
+  padding: 0.95rem;
 }
 
 .location-name {
@@ -121,7 +128,8 @@ button.danger {
 }
 
 .big-temp {
-  font-size: 1.7rem;
+  font-size: 1.9rem;
+  font-weight: 700;
   margin: 0.25rem 0 0.45rem;
 }
 
@@ -137,10 +145,10 @@ button.danger {
 }
 
 .forecast-item {
-  border: 1px solid #2a2d36;
+  border: 1px solid #313b51;
   border-radius: 10px;
-  padding: 0.5rem;
-  background: #0f1218;
+  padding: 0.58rem;
+  background: #0d1320;
   font-size: 0.9rem;
 }
 
@@ -151,7 +159,10 @@ button.danger {
 .wiki {
   margin-top: 0.7rem;
   color: #c4cde0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  max-height: 8.7em;
+  overflow: hidden;
 }
 
 .table-wrap {
@@ -173,7 +184,8 @@ td {
 }
 
 th {
-  background: #1b2230;
+  background: #1a2437;
+  font-weight: 700;
 }
 
 .actions {

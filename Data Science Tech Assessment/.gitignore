@@ -1,0 +1,10 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+.matplotlib/
+data/raw/*
+!data/raw/.gitkeep
+scripts/__pycache__/
+weather_assessment/__pycache__/

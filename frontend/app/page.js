@@ -177,20 +177,14 @@ export default function Home() {
   return (
     <div className="app-shell">
       <header className="hero">
-        <h1>AI Engineer Intern Technical Assessment - Weather App (Next.js)</h1>
-        <p>
-          Built by <strong>Sai Bharadwaj</strong> - Full-stack implementation of Tech Assessment #1 and
-          #2.
-        </p>
-        <p className="pm-note">
-          PM Accelerator (Product Manager Accelerator) is a career accelerator helping aspiring and
-          experienced professionals break into product roles through hands-on projects, coaching, and
-          community support.
+        <h1>Weather Dashboard</h1>
+        <p className="hero-meta">
+          <strong>Built by:</strong> Sai Bharadwaj
         </p>
       </header>
 
       <section className="panel">
-        <h2>1) Current Weather + 5-Day Forecast</h2>
+        <h2>Weather Overview</h2>
         <div className="search-row">
           <input
             value={locationInput}
@@ -215,10 +209,18 @@ export default function Home() {
                 {weatherIcon(weather.current.weatherCode)} {weather.current.temperature}°C
               </p>
               <ul>
-                <li>Condition: {weather.current.weatherLabel}</li>
-                <li>Feels like: {weather.current.apparentTemperature}°C</li>
-                <li>Humidity: {weather.current.humidity}%</li>
-                <li>Wind: {weather.current.windSpeed} km/h</li>
+                <li>
+                  <strong>Condition:</strong> {weather.current.weatherLabel}
+                </li>
+                <li>
+                  <strong>Feels like:</strong> {weather.current.apparentTemperature}°C
+                </li>
+                <li>
+                  <strong>Humidity:</strong> {weather.current.humidity}%
+                </li>
+                <li>
+                  <strong>Wind:</strong> {weather.current.windSpeed} km/h
+                </li>
               </ul>
             </article>
 
@@ -227,20 +229,26 @@ export default function Home() {
               <div className="forecast-grid">
                 {weather.forecast.map((d) => (
                   <div key={d.date} className="forecast-item">
-                    <p>{new Date(`${d.date}T00:00:00`).toLocaleDateString()}</p>
+                    <p>
+                      <strong>{new Date(`${d.date}T00:00:00`).toLocaleDateString()}</strong>
+                    </p>
                     <p>{weatherIcon(d.weatherCode)}</p>
                     <p>{d.weatherLabel}</p>
                     <p>
-                      {d.minTemp}°C - {d.maxTemp}°C
+                      <strong>
+                        {d.minTemp}°C - {d.maxTemp}°C
+                      </strong>
                     </p>
-                    <p>Rain chance: {d.precipProbability ?? 0}%</p>
+                    <p>
+                      <strong>Rain:</strong> {d.precipProbability ?? 0}%
+                    </p>
                   </div>
                 ))}
               </div>
             </article>
 
             <article className="card">
-              <h3>Extra API Integrations</h3>
+              <h3>Useful Links</h3>
               <ul>
                 <li>
                   <a href={weather.extras.mapUrl} target="_blank" rel="noreferrer">
@@ -260,7 +268,7 @@ export default function Home() {
       </section>
 
       <section className="panel">
-        <h2>2) CRUD + Data Persistence</h2>
+        <h2>Saved Requests</h2>
         <form className="crud-form" onSubmit={handleCreateRecord}>
           <input
             value={form.location}
@@ -289,7 +297,9 @@ export default function Home() {
         {formError && <div className="error">{formError}</div>}
 
         <div className="export-row">
-          <span>Export records:</span>
+          <span>
+            <strong>Export:</strong>
+          </span>
           <button type="button" className="secondary" onClick={() => openExport("json")}>
             JSON
           </button>

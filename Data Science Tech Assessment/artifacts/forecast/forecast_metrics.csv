@@ -1,0 +1,5 @@
+model,mae,rmse,mape_pct
+LinearRegression,0.3951,1.2031,4.123
+Ensemble(LR+RF),0.5468,1.2228,5.216
+Naive(lag_1),0.3864,1.4204,4.073
+RandomForest,0.9054,1.5547,7.626

@@ -1,0 +1,9 @@
+feature,corr_with_temp
+air_quality_Ozone,0.26770049744277724
+air_quality_Nitrogen_dioxide,-0.22629773628959865
+air_quality_PM10,0.16842701345854355
+air_quality_us-epa-index,0.07902688174601713
+air_quality_gb-defra-index,0.07643001390983467
+air_quality_PM2.5,0.07455611169626648
+air_quality_Sulphur_dioxide,-0.05567329774276192
+air_quality_Carbon_Monoxide,-0.0005580095860826383
